@@ -1,4 +1,4 @@
-# Nexus Service Management System
+# Nexus Services Management System
 
 ASP.NET Core MVC with Entity Framework Core and SQLite for managing internet and landline services.
 
