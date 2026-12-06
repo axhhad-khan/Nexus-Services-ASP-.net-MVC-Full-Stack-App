@@ -1,0 +1,5 @@
+@model Vendor
+@{
+    ViewData["Title"] = "Edit vendor";
+}
+<section class="dashboard-main narrow-main"><div class="dashboard-header"><div><div class="eyebrow">Workspace resources</div><h1>Edit vendor</h1><p>Update supplier contact information.</p></div><a class="button secondary" asp-action="Resources">Back to resources</a></div><form asp-action="EditVendor" method="post" class="form-panel"><input asp-for="Id" type="hidden"><div class="form-grid"><div class="field field-wide"><label asp-for="Name">Vendor name</label><input asp-for="Name"></div><div class="field"><label asp-for="Email">Email</label><input asp-for="Email" type="email"></div><div class="field"><label asp-for="Phone">Phone</label><input asp-for="Phone"></div><div class="field field-wide"><label asp-for="Address">Address</label><input asp-for="Address"></div></div><button class="button primary form-submit" type="submit">Save changes</button></form></section>

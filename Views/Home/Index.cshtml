@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Home";
+    var plans = ViewBag.Plans as IReadOnlyList<Plan> ?? [];
+}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> Nexus Communication</div>
+    <h1>Better connections<br><em>start here.</em></h1>
+    <p>Internet and telephone service for the way your home and business work. Explore plans, apply for a connection, and track your service in one place.</p>
+    <div class="hero-actions"><a class="button primary" asp-controller="Plans" asp-action="Index">Explore plans <span aria-hidden="true">↗</span></a><a class="button text-button" asp-controller="Orders" asp-action="Track">Track an order</a></div>
+    <div class="hero-note"><span class="signal-mark">⌁</span> Local support. Straightforward service.</div>
+  </div>
+  <div class="hero-image" role="img" aria-label="Nexus network infrastructure"><div class="image-caption"><span class="live-dot"></span> SERVICE THAT MOVES WITH YOU</div></div>
+</section>
+<section class="trust-band"><div><strong>01</strong><span>Choose your<br>connection</span></div><i></i><div><strong>02</strong><span>Check service<br>availability</span></div><i></i><div><strong>03</strong><span>Get connected<br>with Nexus</span></div><a asp-controller="Orders" asp-action="Apply">See how it works <span>↗</span></a></section>
+<section class="section-wrap plans-section">
+  <div class="section-heading"><div><div class="eyebrow">Find your fit</div><h2>Plans built around<br>your everyday.</h2></div><a class="inline-link" asp-controller="Plans" asp-action="Index">View all plans <span>→</span></a></div>
+  <div class="plan-cards">
+    @foreach (var type in new[] { ServiceType.DialUp, ServiceType.Broadband, ServiceType.Landline })
+    {
+      var firstPlan = plans.FirstOrDefault(plan => plan.ServiceType == type);
+      <article class="plan-card">
+        <div class="plan-symbol @(type == ServiceType.DialUp ? "symbol-orange" : type == ServiceType.Broadband ? "symbol-green" : "symbol-blue")">@(type == ServiceType.Landline ? "☎" : "⌁")</div>
+        <div class="plan-label">@(type == ServiceType.DialUp ? "CLASSIC" : type == ServiceType.Broadband ? "HIGH SPEED" : "VOICE")</div>
+        <h3>@(type == ServiceType.DialUp ? "Dial-Up Internet" : type == ServiceType.Broadband ? "Broadband Internet" : "Landline Telephone")</h3>
+        <p>Reliable service, backed by a team close to home.</p>
+        <div class="plan-price">From <strong>@(firstPlan?.Price?.ToString("C0", CultureInfo.GetCultureInfo("en-US")) ?? "Contact us")</strong></div>
+        <a asp-controller="Plans" asp-action="Index" class="card-link">Explore service <span>↗</span></a>
+      </article>
+    }
+  </div>
+</section>
+<section class="process-section">
+  <div class="section-wrap process-inner"><div class="process-copy"><div class="eyebrow">A clear path to connection</div><h2>From application<br>to activation.</h2><p>Our team checks availability at your address, prepares your connection, and keeps you informed at each step.</p><a class="button light-button" asp-controller="Orders" asp-action="Apply">Apply for service <span>↗</span></a></div><div class="process-steps"><div><span>01</span><div><strong>Choose a plan</strong><p>Find an internet or telephone package that fits.</p></div></div><div><span>02</span><div><strong>We check your area</strong><p>Our technical team confirms service availability.</p></div></div><div><span>03</span><div><strong>We get you connected</strong><p>Track progress and manage your account online.</p></div></div></div></div>
+</section>
+<section class="closing-cta"><div><div class="eyebrow">Already applied?</div><h2>Your order, at a glance.</h2><p>Use your order ID to see the latest status from Nexus.</p></div><a class="button primary" asp-controller="Orders" asp-action="Track">Track your order <span>↗</span></a></section>

@@ -1,0 +1,6 @@
+@model ProductStock
+@{
+    ViewData["Title"] = "Add stock item";
+    var vendors = ViewBag.Vendors as IReadOnlyList<Vendor> ?? [];
+}
+<section class="dashboard-main narrow-main"><div class="dashboard-header"><div><div class="eyebrow">Inventory</div><h1>Add stock item</h1><p>Register equipment received from a vendor.</p></div><a class="button secondary" asp-action="Index">Back to stock</a></div><form asp-action="Create" method="post" class="form-panel"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><div class="form-grid"><div class="field field-wide"><label asp-for="Name">Product name</label><input asp-for="Name" placeholder="Router or modem model"></div><div class="field"><label asp-for="SKU">SKU</label><input asp-for="SKU"></div><div class="field"><label asp-for="QuantityOnHand">Quantity received</label><input asp-for="QuantityOnHand" type="number" min="0"></div><div class="field"><label asp-for="UnitPrice">Unit price (USD)</label><input asp-for="UnitPrice" type="number" min="0" step="0.01"></div><div class="field"><label asp-for="VendorId">Vendor</label><select asp-for="VendorId"><option value="">No vendor selected</option>@foreach (var vendor in vendors) { <option value="@vendor.Id">@vendor.Name</option> }</select></div></div><button class="button primary form-submit" type="submit">Save stock item</button></form></section>

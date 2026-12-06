@@ -1,0 +1,24 @@
+@model IReadOnlyList<Plan>
+@{
+    ViewData["Title"] = "Service plans";
+    var canManage = User.IsInRole(Roles.Admin);
+}
+<section class="page-banner compact-banner"><div class="eyebrow">Nexus service plans</div><h1>Find the right<br><em>way to connect.</em></h1><p>Choose an internet or landline package. Final service depends on a technical availability check at your address.</p></section>
+<section class="section-wrap catalog-section">
+  @if (canManage) { <div class="catalog-actions"><a class="button primary" asp-action="Create">Add a plan <span>＋</span></a></div> }
+  @foreach (var group in Model.GroupBy(plan => plan.ServiceType))
+  {
+    <div class="catalog-group"><div class="catalog-title"><div class="eyebrow">@(group.Key == ServiceType.DialUp ? "INTERNET" : group.Key == ServiceType.Broadband ? "HIGH SPEED INTERNET" : "TELEPHONE")</div><h2>@(group.Key == ServiceType.DialUp ? "Dial-Up Internet" : group.Key == ServiceType.Broadband ? "Broadband Internet" : "Landline Telephone")</h2><p>Security deposit: @group.First().SecurityDeposit.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</p></div>
+      <div class="table-shell"><table class="data-table"><thead><tr><th>Plan</th><th>Validity</th><th>Monthly / Package Price</th><th>Status</th>@if (canManage) { <th>Manage</th> }</tr></thead><tbody>
+      @foreach (var plan in group)
+      {
+        <tr><td><strong>@plan.Name</strong></td><td>@plan.Validity</td><td>@(plan.Price.HasValue ? plan.Price.Value.ToString("C2", CultureInfo.GetCultureInfo("en-US")) : "Price not provided")</td><td><span class="badge @(plan.IsActive ? "badge-green" : "badge-muted")">@(plan.IsActive ? "Available" : "Unavailable")</span></td>
+          @if (canManage) { <td class="row-actions"><a class="table-link" asp-action="Edit" asp-route-id="@plan.Id">Edit</a><form asp-action="Delete" asp-route-id="@plan.Id" method="post"><button class="table-link danger-link" type="submit">Delete</button></form></td> }
+        </tr>
+      }
+      </tbody></table></div>
+    </div>
+  }
+  <div class="notice"><strong>Plan price note</strong><span>The source brief does not provide a price for STD Yearly. That plan is shown as unavailable until an administrator enters a confirmed price. Prices are displayed in USD as supplied in the brief.</span></div>
+  <a class="button primary" asp-controller="Orders" asp-action="Apply">Apply for a connection <span>↗</span></a>
+</section>

@@ -1,0 +1,15 @@
+@model IReadOnlyList<Bill>
+@{
+    ViewData["Title"] = "Accounts & billing";
+    var connections = ViewBag.Connections as IReadOnlyList<CustomerConnection> ?? [];
+}
+<section class="dashboard-main"><div class="dashboard-header"><div><div class="eyebrow">Finance operations · accounts</div><h1>Accounts & billing</h1><p>Generate monthly bills, calculate service tax, and review balances.</p></div></div>
+  <section class="dashboard-panel"><div class="panel-heading"><div><h2>Generate monthly bills</h2><p>Tax is calculated at 12.24% on plan and equipment charges.</p></div></div><div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Account ID</th><th>Customer</th><th>Plan</th><th>Monthly price</th><th>Equipment charges</th><th>Action</th></tr></thead><tbody>
+  @if (connections.Count == 0) { <tr><td class="empty-row" colspan="6">There are no active connections to bill.</td></tr> }
+  @foreach (var connection in connections) { <tr><td><strong>@connection.AccountId</strong></td><td>@connection.Customer.FullName</td><td>@connection.Plan.Name</td><td>@(connection.Plan.Price?.ToString("C2", CultureInfo.GetCultureInfo("en-US")) ?? "—")</td><td><form asp-action="GenerateBill" method="post" class="table-form"><input type="hidden" name="ConnectionId" value="@connection.Id"><input name="EquipmentCharges" type="number" min="0" step="0.01" value="0" aria-label="Equipment charges"><button class="button primary" type="submit">Generate bill</button></form></td><td><span class="muted-text">Once per month</span></td></tr> }
+  </tbody></table></div></section>
+  <section class="dashboard-panel panel-spaced"><div class="panel-heading"><div><h2>Invoices</h2><p>Outstanding bills are available to retail staff for payment collection.</p></div></div><div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Invoice</th><th>Account</th><th>Customer</th><th>Period</th><th>Subtotal</th><th>Tax</th><th>Previous due</th><th>Paid</th><th>Due</th></tr></thead><tbody>
+  @if (Model.Count == 0) { <tr><td class="empty-row" colspan="9">No bills have been generated.</td></tr> }
+  @foreach (var bill in Model) { <tr><td><strong>@bill.BillNumber</strong></td><td>@bill.Connection.AccountId</td><td>@bill.Connection.Customer.FullName</td><td>@bill.BillingPeriod.ToString("MMM yyyy")</td><td>@((bill.PlanCharges + bill.EquipmentCharges).ToString("C2", CultureInfo.GetCultureInfo("en-US")))</td><td>@bill.TaxAmount.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</td><td>@bill.PreviousDueAmount.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</td><td>@bill.PaidAmount.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</td><td><strong>@bill.DueAmount.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</strong></td></tr> }
+  </tbody></table></div></section>
+</section>

@@ -1,0 +1,25 @@
+@model ApplyOrderViewModel
+@{
+    ViewData["Title"] = "Apply for service";
+}
+<section class="page-banner compact-banner"><div class="eyebrow">New connection</div><h1>Start with<br><em>your address.</em></h1><p>Submit an application and the Nexus retail team will verify the details before technical feasibility review.</p></section>
+<section class="form-section">
+  <form asp-action="Apply" method="post" class="form-panel">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="form-heading"><span class="step-number">01</span><div><h2>Your details</h2><p>We use this to contact you about the order.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label asp-for="FullName">Full name</label><input asp-for="FullName" autocomplete="name" placeholder="Your full name"><span asp-validation-for="FullName"></span></div>
+      <div class="field"><label asp-for="Email">Email</label><input asp-for="Email" autocomplete="email" placeholder="you@example.com"><span asp-validation-for="Email"></span></div>
+      <div class="field"><label asp-for="Phone">Phone</label><input asp-for="Phone" autocomplete="tel" placeholder="Phone number"><span asp-validation-for="Phone"></span></div>
+      <div class="field"><label asp-for="CityId">City</label><select asp-for="CityId"><option value="">Select city</option>@foreach (var city in Model.Cities) { <option value="@city.Id">@city.Name</option> }</select><span asp-validation-for="CityId"></span></div>
+      <div class="field field-wide"><label asp-for="Address">Service address</label><input asp-for="Address" autocomplete="street-address" placeholder="Street address and area"><span asp-validation-for="Address"></span></div>
+    </div>
+    <div class="form-heading form-heading-spaced"><span class="step-number orange-step">02</span><div><h2>Choose a plan</h2><p>Availability will be confirmed by our technical team.</p></div></div>
+    <div class="form-grid">
+      <div class="field field-wide"><label asp-for="PlanId">Service plan</label><select asp-for="PlanId"><option value="">Select service plan</option>@foreach (var plan in Model.Plans) { <option value="@plan.Id">@plan.ServiceType · @plan.Name · @plan.Price?.ToString("C2", CultureInfo.GetCultureInfo("en-US"))</option> }</select><span asp-validation-for="PlanId"></span></div>
+      <div class="field"><label asp-for="Quantity">Number of connections</label><input asp-for="Quantity" type="number" min="1" max="1000"><span asp-validation-for="Quantity"></span><small>Bulk discounts apply to advance and security deposit from 10 connections.</small></div>
+    </div>
+    <div class="notice"><strong>What happens next</strong><span>A retail employee verifies your application. A technical employee then checks coverage. The order ID is generated automatically after submission.</span></div>
+    <button class="button primary form-submit" type="submit">Submit application <span>↗</span></button>
+  </form>
+</section>

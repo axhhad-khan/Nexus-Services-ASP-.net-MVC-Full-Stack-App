@@ -1,0 +1,5 @@
+@model IReadOnlyList<Customer>
+@{
+    ViewData["Title"] = "Customers";
+}
+<section class="dashboard-main"><div class="dashboard-header"><div><div class="eyebrow">Customer management</div><h1>Customers</h1><p>View, update, and manage registered customer records.</p></div><a class="button secondary" asp-action="Index">Back to dashboard</a></div><section class="dashboard-panel"><div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Address</th><th>Manage</th></tr></thead><tbody>@if (Model.Count == 0) { <tr><td class="empty-row" colspan="6">No customers registered.</td></tr> } @foreach (var customer in Model) { <tr><td><strong>@customer.FullName</strong></td><td>@customer.Email</td><td>@customer.Phone</td><td>@customer.City.Name</td><td>@customer.Address</td><td class="row-actions"><a class="table-link" asp-action="EditCustomer" asp-route-id="@customer.Id">Edit</a><form asp-action="DeleteCustomer" asp-route-id="@customer.Id" method="post"><button class="table-link danger-link" type="submit">Delete</button></form></td></tr> }</tbody></table></div></section></section>

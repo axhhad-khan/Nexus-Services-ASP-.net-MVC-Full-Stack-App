@@ -1,0 +1,5 @@
+@model string
+@{
+    ViewData["Title"] = "Application received";
+}
+<section class="success-page"><span class="success-check">✓</span><div class="eyebrow">Application received</div><h1>Your request is<br><em>in the queue.</em></h1><p>Keep this order ID to check progress. A Nexus retail employee will verify your application before technical review.</p><div class="tracking-code"><small>YOUR ORDER ID</small><strong>@Model</strong></div><a class="button primary" asp-action="Track" asp-route-orderCode="@Model">Track this order <span>↗</span></a><a class="inline-link" asp-controller="Home" asp-action="Index">Back to home</a></section>

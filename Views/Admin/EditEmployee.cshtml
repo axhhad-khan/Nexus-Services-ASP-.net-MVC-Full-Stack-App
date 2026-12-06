@@ -1,0 +1,5 @@
+@model EmployeeEditViewModel
+@{
+    ViewData["Title"] = "Edit employee";
+}
+<section class="dashboard-main narrow-main"><div class="dashboard-header"><div><div class="eyebrow">Access management</div><h1>Edit employee</h1><p>Update staff details and department role.</p></div><a class="button secondary" asp-action="Employees">Back to employees</a></div><form asp-action="EditEmployee" method="post" class="form-panel"><input asp-for="Id" type="hidden"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><div class="form-grid"><div class="field field-wide"><label asp-for="DisplayName">Full name</label><input asp-for="DisplayName"></div><div class="field field-wide"><label asp-for="Email">Email</label><input asp-for="Email"></div><div class="field field-wide"><label asp-for="Role">Role</label><select asp-for="Role"><option value="Retail">Retail employee</option><option value="Technical">Technical employee</option><option value="Accounts">Accounts department</option><option value="Admin">Admin / manager</option></select></div></div><button class="button primary form-submit" type="submit">Save changes</button></form></section>

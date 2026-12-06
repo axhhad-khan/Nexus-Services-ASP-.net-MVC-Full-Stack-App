@@ -1,0 +1,18 @@
+@model OrderTrackingViewModel
+@{
+    ViewData["Title"] = "Track service";
+}
+<section class="page-banner compact-banner"><div class="eyebrow">Order & connection tracking</div><h1>Know where<br><em>things stand.</em></h1><p>Use your order ID to check an application, or your account ID to check an active connection.</p></section>
+<section class="section-wrap tracking-grid">
+  <form asp-action="TrackOrder" method="post" class="tracking-panel"><span class="tracking-index">01</span><div class="eyebrow">New service request</div><h2>Track an order</h2><p>Enter the order ID from your application confirmation.</p><label for="orderCode">Order ID</label><input id="orderCode" name="orderCode" value="@Model.OrderCode" placeholder="B0000000001" required><button class="button primary" type="submit">Check order <span>→</span></button></form>
+  <form asp-action="TrackConnection" method="post" class="tracking-panel"><span class="tracking-index orange-index">02</span><div class="eyebrow">Existing service</div><h2>Track a connection</h2><p>Enter the account ID shown on your connection record or bill.</p><label for="accountId">Account ID</label><input id="accountId" name="accountId" value="@Model.AccountId" placeholder="B001000000000001" required><button class="button secondary" type="submit">Check connection <span>→</span></button></form>
+</section>
+@if (ViewBag.TrackError is string trackError) { <div class="section-wrap"><div class="notice error-notice">@trackError</div></div> }
+@if (Model.Order is not null)
+{
+  <section class="section-wrap result-section"><div class="result-heading"><div><div class="eyebrow">Order @Model.Order.OrderCode</div><h2>@Model.Order.Plan.Name</h2></div><span class="badge badge-blue">@Model.Order.Status.ToString().Replace("UnderFeasibilityCheck", "Under feasibility check")</span></div><div class="result-grid"><div><small>Customer</small><strong>@Model.Order.Customer.FullName</strong></div><div><small>Service type</small><strong>@Model.Order.Plan.ServiceType</strong></div><div><small>Connections</small><strong>@Model.Order.Quantity</strong></div><div><small>Submitted</small><strong>@Model.Order.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</strong></div></div>@if (!string.IsNullOrWhiteSpace(Model.Order.FeasibilityNotes)) { <p class="result-note">Technical note: @Model.Order.FeasibilityNotes</p> }</section>
+}
+@if (Model.Connection is not null)
+{
+  <section class="section-wrap result-section"><div class="result-heading"><div><div class="eyebrow">Account @Model.Connection.AccountId</div><h2>@Model.Connection.Plan.Name</h2></div><span class="badge @(Model.Connection.Status == ConnectionStatus.Active ? "badge-green" : "badge-orange")">@Model.Connection.Status.ToString().Replace("TemporarilyInactive", "Temporarily inactive").Replace("PermanentlyInactive", "Permanently inactive")</span></div><div class="result-grid"><div><small>Customer</small><strong>@Model.Connection.Customer.FullName</strong></div><div><small>Service type</small><strong>@Model.Connection.Plan.ServiceType</strong></div><div><small>Activated</small><strong>@Model.Connection.ActivatedAt.ToLocalTime().ToString("dd MMM yyyy")</strong></div></div></section>
+}

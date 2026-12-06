@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>@ViewData["Title"] - Nexus Communication</title>
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Nexus Communication home">
+      <span class="brand-mark">N</span><span class="brand-copy"><strong>NEXUS</strong><small>COMMUNICATION</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
+    <nav class="site-nav" data-site-nav aria-label="Main navigation">
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+        if (User.IsInRole(Roles.Admin))
+        {
+          <a asp-controller="Admin" asp-action="Index">Dashboard</a>
+          <a asp-controller="Admin" asp-action="Employees">Employees</a>
+          <a asp-controller="Admin" asp-action="Resources">Shops & vendors</a>
+          <a asp-controller="Plans" asp-action="Index">Plans</a>
+          <a asp-controller="Stock" asp-action="Index">Stock</a>
+        }
+        if (User.IsInRole(Roles.Retail))
+        {
+          <a asp-controller="Retail" asp-action="Index">Retail desk</a>
+          <a asp-controller="Orders" asp-action="Track">Track</a>
+        }
+        if (User.IsInRole(Roles.Technical))
+        {
+          <a asp-controller="Technical" asp-action="Index">Technical</a>
+          <a asp-controller="Stock" asp-action="Index">Equipment</a>
+        }
+        if (User.IsInRole(Roles.Accounts))
+        {
+          <a asp-controller="Accounts" asp-action="Index">Accounts</a>
+        }
+        if (User.IsInRole(Roles.Customer))
+        {
+          <a asp-controller="Customer" asp-action="Index">My account</a>
+          <a asp-controller="Orders" asp-action="Apply">New connection</a>
+        }
+        <form asp-controller="Account" asp-action="Logout" method="post" class="nav-form">
+          <button class="nav-login" type="submit">Sign out</button>
+        </form>
+      }
+      else
+      {
+        <a asp-controller="Home" asp-action="About">About</a>
+        <a asp-controller="Plans" asp-action="Index">Plans</a>
+        <a asp-controller="Orders" asp-action="Apply">Apply</a>
+        <a asp-controller="Orders" asp-action="Track">Track order</a>
+        <a asp-controller="Home" asp-action="Contact">Contact</a>
+        <a class="nav-login" asp-controller="Account" asp-action="Login">Sign in</a>
+      }
+    </nav>
+  </header>
+  @if (TempData["Success"] is string success)
+  {
+    <div class="flash success" role="status">@success</div>
+  }
+  @if (TempData["Error"] is string error)
+  {
+    <div class="flash error" role="alert">@error</div>
+  }
+  <main>@RenderBody()</main>
+  <footer class="site-footer">
+    <div><a class="brand footer-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">N</span><span class="brand-copy"><strong>NEXUS</strong><small>COMMUNICATION</small></span></a><p>Reliable connections. Service you can count on.</p></div>
+    <div class="footer-meta"><span>Customer care</span><strong>+1 (800) 555-0198</strong><small>Monday-Friday, 8:00 AM-6:00 PM</small></div>
+    <div class="footer-bottom">© @DateTime.UtcNow.Year Nexus Communication <span>Internet & telephone service management</span></div>
+  </footer>
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

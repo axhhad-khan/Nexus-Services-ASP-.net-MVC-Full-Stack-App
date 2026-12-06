@@ -1,0 +1,6 @@
+@model RetailShop
+@{
+    ViewData["Title"] = "Edit retail shop";
+    var cities = ViewBag.Cities as IReadOnlyList<City> ?? [];
+}
+<section class="dashboard-main narrow-main"><div class="dashboard-header"><div><div class="eyebrow">Workspace resources</div><h1>Edit retail shop</h1><p>Update location, city, and activity status.</p></div><a class="button secondary" asp-action="Resources">Back to resources</a></div><form asp-action="EditShop" method="post" class="form-panel"><input asp-for="Id" type="hidden"><div class="form-grid"><div class="field field-wide"><label asp-for="Name">Shop name</label><input asp-for="Name"></div><div class="field"><label asp-for="CityId">City</label><select asp-for="CityId">@foreach (var city in cities) { <option value="@city.Id">@city.Name</option> }</select></div><div class="field"><label asp-for="Phone">Phone</label><input asp-for="Phone"></div><div class="field field-wide"><label asp-for="Address">Address</label><input asp-for="Address"></div><label class="check-row"><input asp-for="IsActive"> Shop is active</label></div><button class="button primary form-submit" type="submit">Save changes</button></form></section>

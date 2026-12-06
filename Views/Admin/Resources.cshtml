@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Shops & vendors";
+    var vendors = ViewBag.Vendors as IReadOnlyList<Vendor> ?? [];
+    var shops = ViewBag.Shops as IReadOnlyList<RetailShop> ?? [];
+    var cities = ViewBag.Cities as IReadOnlyList<City> ?? [];
+}
+<section class="dashboard-main">
+  <div class="dashboard-header">
+    <div><div class="eyebrow">Workspace resources</div><h1>Shops & vendors</h1><p>Maintain retail locations and equipment suppliers.</p></div>
+    <a class="button secondary" asp-action="Index">Back to dashboard</a>
+  </div>
+  <section class="dashboard-panel panel-spaced">
+    <div class="panel-heading"><div><h2>City codes</h2><p>Manage cities used by customer addresses and account IDs.</p></div></div>
+    <form asp-action="CreateCity" method="post" class="compact-form">
+      <div class="field"><label for="cityName">City name</label><input id="cityName" name="Name" maxlength="100" required></div>
+      <div class="field"><label for="cityCode">3-character code</label><input id="cityCode" name="Code" maxlength="3" minlength="3" pattern="[A-Za-z0-9]{3}" required></div>
+      <button class="button primary" type="submit">Add city</button>
+    </form>
+    <div class="resource-list">
+      @foreach (var city in cities)
+      {
+        <div>
+          <form asp-action="EditCity" method="post" class="compact-form inline-resource-form">
+            <input type="hidden" name="id" value="@city.Id">
+            <input name="name" value="@city.Name" maxlength="100" aria-label="City name" required>
+            <input name="code" value="@city.Code" maxlength="3" minlength="3" pattern="[A-Za-z0-9]{3}" aria-label="City code" required>
+            <button class="table-link" type="submit">Save</button>
+          </form>
+          <form asp-action="DeleteCity" asp-route-id="@city.Id" method="post"><button class="table-link danger-link" type="submit">Delete</button></form>
+        </div>
+      }
+    </div>
+  </section>
+  <div class="dashboard-grid dashboard-split">
+    <section class="dashboard-panel">
+      <div class="panel-heading"><div><h2>Add vendor</h2><p>Connect products to their equipment supplier.</p></div></div>
+      <form asp-action="CreateVendor" method="post" class="compact-form">
+        <div class="field"><label for="vendorName">Vendor name</label><input id="vendorName" name="Name" maxlength="160" required></div>
+        <div class="field"><label for="vendorEmail">Email</label><input id="vendorEmail" name="Email" type="email" maxlength="256"></div>
+        <div class="field"><label for="vendorPhone">Phone</label><input id="vendorPhone" name="Phone" maxlength="30"></div>
+        <div class="field"><label for="vendorAddress">Address</label><input id="vendorAddress" name="Address" maxlength="300"></div>
+        <button class="button primary" type="submit">Add vendor</button>
+      </form>
+      <div class="section-separator"><h3>Current vendors</h3></div>
+      <div class="resource-list">
+        @if (vendors.Count == 0) { <div class="empty-state">No vendors added.</div> }
+        @foreach (var vendor in vendors)
+        {
+          <div>
+            <span><strong>@vendor.Name</strong><small>@vendor.Email · @vendor.Phone</small></span>
+            <div class="row-actions">
+              <a class="table-link" asp-action="EditVendor" asp-route-id="@vendor.Id">Edit</a>
+              <form asp-action="DeleteVendor" method="post"><input type="hidden" name="id" value="@vendor.Id"><button class="table-link danger-link" type="submit">Delete</button></form>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+    <section class="dashboard-panel">
+      <div class="panel-heading"><div><h2>Add retail shop</h2><p>Assign a shop to a service city.</p></div></div>
+      <form asp-action="CreateShop" method="post" class="compact-form">
+        <div class="field"><label for="shopName">Shop name</label><input id="shopName" name="Name" maxlength="140" required></div>
+        <div class="field"><label for="shopCity">City</label><select id="shopCity" name="CityId" required><option value="">Select city</option>@foreach (var city in cities) { <option value="@city.Id">@city.Name</option> }</select></div>
+        <div class="field"><label for="shopAddress">Address</label><input id="shopAddress" name="Address" maxlength="300" required></div>
+        <div class="field"><label for="shopPhone">Phone</label><input id="shopPhone" name="Phone" maxlength="30"></div>
+        <button class="button primary" type="submit">Add retail shop</button>
+      </form>
+      <div class="section-separator"><h3>Current shops</h3></div>
+      <div class="resource-list">
+        @if (shops.Count == 0) { <div class="empty-state">No retail shops added.</div> }
+        @foreach (var shop in shops)
+        {
+          <div>
+            <span><strong>@shop.Name <small class="badge @(shop.IsActive ? "badge-green" : "badge-muted")">@(shop.IsActive ? "Active" : "Inactive")</small></strong><small>@shop.City.Name · @shop.Address</small></span>
+            <div class="row-actions">
+              <a class="table-link" asp-action="EditShop" asp-route-id="@shop.Id">Edit</a>
+              <form asp-action="DeleteShop" asp-route-id="@shop.Id" method="post"><button class="table-link danger-link" type="submit">Delete</button></form>
+              <form asp-action="SetShopStatus" method="post"><input type="hidden" name="id" value="@shop.Id"><input type="hidden" name="isActive" value="@(!shop.IsActive)"><button class="table-link" type="submit">@(shop.IsActive ? "Deactivate" : "Activate")</button></form>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+</section>
