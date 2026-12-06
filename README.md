@@ -1,6 +1,6 @@
 # Nexus Services Management System
 
-ASP.NET Core MVC with Entity Framework Core and SQLite for managing internet and landline services.
+ASP.NET Core MVC with Entity Framework Core and SQLite for managing internet and landline services Link: "https://composed-broader-craps-mhz.trycloudflare.com".
 
 ## Requirements
 
